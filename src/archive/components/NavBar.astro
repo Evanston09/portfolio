@@ -1,0 +1,102 @@
+<nav>
+  <button
+    type="button"
+    id="hamburger"
+    aria-label="Navigation menu"
+    aria-controls="links"
+    aria-expanded="false"
+    hidden
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <div id="links">
+    <a href="#about">About Me</a>
+    <a href="#projects">My Projects</a>
+    <a href="#contact">Contact Me</a>
+    <a href="/resume.pdf" target="_blank">resume.pdf</a>
+  </div>
+</nav>
+
+<style>
+  button {
+    display: none;
+  }
+  #links {
+    display: flex;
+    gap: 1.8rem;
+    margin: 14px 16px;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  a {
+    color: var(--light);
+    text-decoration: none;
+    font-size: 1.063rem;
+  }
+  a:hover {
+    color: var(--subheading-1);
+  }
+
+  @media (max-width: 768px) {
+    button:not([hidden]) {
+      display: block;
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      color: var(--light);
+      cursor: pointer;
+      padding: 14px 16px;
+    }
+    button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -4px;
+    }
+    button:not([hidden])[aria-expanded="false"] + #links {
+      display: none;
+    }
+    #links {
+      display: block;
+      position: static;
+      margin: 0;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+    }
+    a {
+      display: block;
+      padding: 0.75rem;
+      font-size: 1.05rem;
+    }
+    span {
+      display: block;
+      width: 35px;
+      height: 5px;
+      background-color: currentColor;
+      margin: 6px 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      span {
+        transition: transform 0.4s, opacity 0.4s;
+      }
+    }
+    [aria-expanded="true"] span:first-child {
+      transform: translateY(11px) rotate(-45deg);
+    }
+    [aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+    [aria-expanded="true"] span:last-child {
+      transform: translateY(-11px) rotate(45deg);
+    }
+  }
+</style>
+
+<script>
+  const menu = document.getElementById("hamburger")!;
+  menu.hidden = false;
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  });
+</script>

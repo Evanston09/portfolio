@@ -1,0 +1,47 @@
+---
+import { experience } from "../data/experience";
+---
+
+<section id="experience">
+  <h2>Experience</h2>
+  {
+    experience.map((job) => (
+      <article>
+        <div class="title">
+          <h3>{job.program}</h3>
+          {job.dates && <span>{job.dates}</span>}
+        </div>
+        <div class="role">
+          {[job.role, job.organization].filter(Boolean).join(" · ")}
+        </div>
+        {job.description && <p>{job.description}</p>}
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  article + article {
+    border-top: 1px solid var(--line);
+  }
+  .title span,
+  .role {
+    color: var(--secondary-text);
+    font-size: var(--text-small);
+  }
+  p {
+    margin-top: 1rem;
+  }
+  .title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  article {
+    padding: 1.6rem 0;
+  }
+</style>

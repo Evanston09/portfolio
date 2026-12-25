@@ -1,24 +1,17 @@
 ---
-import github from "@assets/icons/github-white.svg?raw";
+import Portal from "@components/Portal.astro";
 ---
 
-<footer class="footer">
-  <p>Made by Evan Kim with ❤️ using Astro and three.js</p>
-  <a href="https://github.com/Evanston09/portfolio" target="_blank">
-    <Fragment set:html={github} />
-  </a>
+<footer>
+  <a href="#top">Back to top</a>
+  <Portal href="/archive/" label="Archive" />
 </footer>
 
 <style>
-  .footer {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    background: var(--midnight-blue);
-  }
-
-  p {
-    color: var(--light);
-    text-align: center;
+  footer {
+    border-top: 1px solid var(--line);
+    margin: 3.5rem 0 0;
+    padding: 1.8rem 0 3.5rem;
+    justify-content: space-between;
   }
 </style>

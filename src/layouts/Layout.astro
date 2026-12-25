@@ -1,45 +1,122 @@
 ---
-import "@fontsource-variable/jetbrains-mono";
-import NavBar from "@components/NavBar.astro";
+import "@fontsource-variable/dm-sans";
 
-const { title } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Evan Kim's portfolio website." />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {description && <meta name="description" content={description} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <NavBar />
   <body>
     <slot />
   </body>
-
-  <style is:global>
-    :root {
-      --subheading-1: #84828f;
-      --subheading-2: #888599;
-      --light: #fcfcfc;
-      --dark: #607d8b;
-      --pacific-cyan: #00b4d8;
-      --oxford-blue: #011936;
-      --midnight-blue: #061e3c;
-      --midnight-blue-hover: #0a2342;
-    }
-    html {
-      font-family: "JetBrains Mono Variable", monospace;
-      background: var(--oxford-blue);
-      scroll-behavior: smooth;
-    }
-    body {
-      margin: 0;
-    }
-  </style>
-
-
 </html>
+
+<style is:global>
+  html {
+    --canvas: #020202;
+    --surface: #111111;
+    --active: #181818;
+    --accent: #65a4f5;
+    --light: #fff;
+    --secondary-text: #ababab;
+    --line: #2b2b2b;
+    --control: #595959;
+    --mono: "JetBrains Mono Variable", monospace;
+    --text-small: 0.875rem;
+    --text-label: 1.125rem;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    color-scheme: dark;
+    background: var(--canvas);
+    color: var(--light);
+    font-family: "DM Sans Variable", system-ui, sans-serif;
+    scroll-padding-top: 1.5rem;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  main {
+    max-width: 48rem;
+    width: 88%;
+    margin: auto;
+  }
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: currentColor;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .outbound::after {
+    content: "↗" / "";
+    display: inline-block;
+    margin-left: 0.25em;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .outbound::after {
+      transition: transform 180ms ease;
+    }
+    .outbound:hover::after {
+      transform: translate(3px, -3px);
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .hello,
+  h2 {
+    font: 400 var(--text-label) / 1.45 var(--mono);
+  }
+  nav,
+  footer,
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 1rem clamp(1rem, 3vw, 1.7rem);
+    flex-wrap: wrap;
+  }
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .bio,
+  .description p,
+  #experience p {
+    max-width: 64ch;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  h2 {
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+  }
+  section + section {
+    margin-top: 4rem;
+  }
+  #contact {
+    margin-top: 2.6rem;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+</style>

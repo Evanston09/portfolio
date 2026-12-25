@@ -1,115 +1,245 @@
 ---
-import { Image } from "astro:assets";
 import { Trophy } from "@lucide/astro";
-
-// Use this differnet prop method later
-const {
-  title,
-  description,
-  image,
-  alt,
-  icon,
-  readMore,
-  readMoreURL,
-  readMoreText,
-  award,
-} = Astro.props;
+import { Image } from "astro:assets";
+import ProjectGallery from "@components/ProjectGallery.astro";
+import ProjectPreview from "@components/ProjectPreview.astro";
+import type { Project } from "../data/projects";
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
 ---
 
-<div class="card">
-  <Image src={image} alt={alt} class="card-image" />
-  <div class="card-content">
-    <div class="title-container">
-      <h1>{title}</h1>
-      {award && (
-        <span title={award} class ="award-container">
-          <Trophy class="award-icon" size={24} />
-        </span>
-      )}
+<details id={project.id}>
+  <summary>
+    <span class="mark" style={project.logoCrop}
+      ><Image
+        src={project.image}
+        width={project.logoWidth ?? 88}
+        alt=""
+      /></span
+    >
+    <div class="project-info">
+      <h3>
+        {project.name}
+        {
+          project.award && (
+            <span
+              class="trophy"
+              role="img"
+              aria-label={project.award}
+              title={project.award}
+            >
+              <Trophy size={18} aria-hidden="true" />
+            </span>
+          )
+        }
+      </h3>
+      {project.role && <span class="position">{project.role}</span>}
+      <small>{project.category} <time>{project.year}</time></small>
     </div>
-    <p>{description}</p>
+    <ProjectPreview photo={project.photos[0]} />
+  </summary>
+  <div class="description">
+    <ProjectGallery name={project.name} photos={project.photos} />
+    {project.award && <p class="recognition">{project.award}</p>}
+    {project.description.map((paragraph) => <p>{paragraph}</p>)}
+    <div class="links">
+      {
+        project.links.map((link) => (
+          <a class="outbound" href={link.url}>
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
   </div>
-
-  <div class="card-footer">
-    <Image class="card-icon" src={icon} alt="icon" height={30} width={30} />
-    {
-      readMore && (
-        <a class="card-button" href={readMoreURL} target="_blank">
-          {readMoreText}
-        </a>
-      )
-    }
-  </div>
-</div>
+</details>
+<script>
+  for (const summary of document.querySelectorAll<HTMLElement>(
+    "#projects summary",
+  )) {
+    const details = summary.closest("details")!;
+    const preview = summary.querySelector<HTMLElement>(".preview")!;
+    summary.addEventListener("click", (event) => {
+      // Keyboard and assistive technology clicks have no pointer click count.
+      details.toggleAttribute("data-pointer", event.detail > 0);
+      preview.classList.remove("visible");
+    });
+    summary.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch" || details.open || !preview.offsetWidth)
+        return;
+      const row = summary.getBoundingClientRect();
+      const height = preview.offsetHeight;
+      preview.classList.toggle("below", row.top < height + 24);
+      // Keep side previews inside the viewport even for partially visible rows.
+      const center = row.top + row.height / 2;
+      const inset = height / 2 + 12;
+      const y = Math.max(inset, Math.min(center, innerHeight - inset));
+      preview.style.setProperty("--preview-center", (y - row.top) + "px");
+      preview.classList.add("visible");
+    });
+    summary.addEventListener("pointerleave", () =>
+      preview.classList.remove("visible"),
+    );
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape")
+      document
+        .querySelector("#projects .preview.visible")
+        ?.classList.remove("visible");
+  });
+</script>
 <style>
-  h1 {
-    color: var(--light);
-    font-size: 1.563rem;
+  details {
+    border-top: 1px solid var(--line);
   }
-  p {
-    color: var(--subheading-2);
-    font-size: 0.938rem;
-    margin: 0px;
+  details:first-of-type {
+    border-top: 0;
+    margin-top: 1rem;
   }
-
-  .card-content {
-    padding: 0 15px;
+  .position,
+  small {
+    color: var(--secondary-text);
+    font-size: var(--text-small);
   }
-
-  .title-container {
-    display: flex;
+  details p {
+    margin: 1rem 0;
+  }
+  summary {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 1rem;
     align-items: center;
-    gap: 10px;
-  }
-
-  .award-icon {
-    color: var(--pacific-cyan);
-  }
-
-  .award-container {
-    display: flex;
-    align-items: center;
-  }
-
-  .card {
-    margin: 0.25rem;
-    display: flex;
-    flex-direction: column;
-    max-width: 400px;
-    background: var(--midnight-blue);
-    border-radius: 20px;
-    transition: background 0.5s ease;
-  }
-
-  .card-footer {
-    margin-top: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 15px 10px;
-  }
-
-  .card-button {
-    background: var(--oxford-blue);
-    color: var(--light);
-    border-radius: 5px;
-    padding: 10px 15px;
+    gap: 1rem;
     cursor: pointer;
-    font-size: 1rem;
-    text-decoration: none;
-    text-align: center;
-    display: inline-block;
-    transition: background 0.3s ease;
+    list-style: none;
+    padding: 1rem 0;
   }
-
-  .card-button:hover {
-    background: var(--midnight-blue);
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover {
+      background: var(--active);
+    }
   }
-
-  .card-image {
+  details[open] summary {
+    background: var(--active);
+  }
+  @supports selector(details::details-content) {
+    details::details-content {
+      opacity: 0;
+    }
+    details[open]::details-content {
+      opacity: 1;
+    }
+    details[data-pointer]::details-content {
+      transition:
+        opacity 180ms var(--ease-out),
+        content-visibility 180ms allow-discrete;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (interpolate-size: allow-keywords) {
+        details::details-content {
+          interpolate-size: allow-keywords;
+          overflow: clip;
+          height: 0;
+        }
+        details[open]::details-content {
+          height: auto;
+        }
+        details[data-pointer]::details-content {
+          transition:
+            height 200ms var(--ease-out),
+            opacity 180ms var(--ease-out),
+            content-visibility 200ms allow-discrete;
+        }
+      }
+    }
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .mark {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .mark img {
+    display: block;
+    border-radius: 0.45rem;
+    object-fit: contain;
+    width: var(--width, 100%);
+    transform: var(--transform, none);
+    clip-path: var(--clip, none);
     height: auto;
-    width: 100%;
-    border-radius: 20px;
-    object-fit: cover;
+  }
+  details:not([open]) summary::after {
+    color: var(--accent);
+  }
+  summary::after {
+    content: "+";
+    font: var(--text-label) var(--mono);
+    text-align: center;
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  .project-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .project-info small {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  time {
+    margin-left: 1rem;
+    font-family: var(--mono);
+  }
+  .position {
+    grid-column: 1;
+    margin-top: 0.1rem;
+  }
+  .trophy {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 0.55rem;
+    color: var(--accent);
+  }
+  .description .recognition {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .description {
+    padding: 1rem 0 1.5rem;
+  }
+  .description p {
+    margin-top: 0;
+  }
+
+  @media (max-width: 650px) {
+    summary {
+      grid-template-columns: 2.6rem 1fr 1rem;
+      gap: 0.22rem 0.8rem;
+    }
+    .mark,
+    summary::after {
+      grid-row: 1/3;
+    }
+    summary::after {
+      grid-column: 3;
+    }
+    .project-info {
+      display: block;
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+    .position::after {
+      content: " · ";
+    }
+    time {
+      margin-left: 0.4rem;
+    }
   }
 </style>

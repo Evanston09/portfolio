@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import type { ProjectPhoto } from "../data/projects";
+
+interface Props {
+  photo: ProjectPhoto;
+}
+
+const { photo } = Astro.props;
+---
+
+<span class="preview" aria-hidden="true">
+  <Image
+    src={photo.src}
+    alt=""
+    width={Math.min(640, photo.src.width)}
+    loading="lazy"
+  />
+</span>
+
+<style>
+  .preview {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 651px) {
+    .preview {
+      display: block;
+      pointer-events: none;
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: calc(100% + 0.75rem);
+      opacity: 0;
+      transform-origin: bottom right;
+      transition: opacity 125ms ease;
+    }
+    .preview.below {
+      top: calc(100% + 0.75rem);
+      bottom: auto;
+      transform-origin: top right;
+    }
+    img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(19rem, 36vw);
+      max-height: min(15rem, 35vh);
+      border-radius: 0.5rem;
+      box-shadow:
+        0 0 0 1px var(--line),
+        0 8px 24px #0008;
+    }
+    .preview.visible {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .preview {
+        transform: scale(0.97);
+        transition:
+          opacity 125ms ease,
+          transform 125ms ease;
+      }
+      .preview.visible {
+        transform: scale(1);
+      }
+    }
+  }
+  @media (min-width: 74rem) {
+    .preview,
+    .preview.below {
+      top: var(--preview-center, 50%);
+      bottom: auto;
+      right: auto;
+      left: calc(100% + 1.5rem);
+      translate: 0 -50%;
+      transform-origin: left center;
+    }
+    img {
+      max-width: min(19rem, 50vw - 27rem);
+    }
+  }
+</style>

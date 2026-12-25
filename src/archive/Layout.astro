@@ -1,0 +1,37 @@
+---
+import "@fontsource-variable/jetbrains-mono";
+import NavBar from "./components/NavBar.astro";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Evan Kim's portfolio website." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <NavBar />
+    <slot />
+  </body>
+</html>
+
+<style>
+  html {
+    --subheading-1: #84828f;
+    --light: #fcfcfc;
+    --oxford-blue: #011936;
+    --midnight-blue: #061e3c;
+    font-family: "JetBrains Mono Variable", monospace;
+    background: var(--oxford-blue);
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+  }
+</style>

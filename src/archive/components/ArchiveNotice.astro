@@ -1,0 +1,54 @@
+<aside id="archive-notice" aria-label="Archived portfolio">
+  <p>
+    You're viewing my old portfolio, which I started in August 2024.
+    I kept it around because I thought it'd be fun to see how my work and style
+    have evolved.
+    <a href="/">Take me back</a>
+  </p>
+  <button type="button" aria-label="Dismiss notice">×</button>
+</aside>
+
+<script>
+  const notice = document.getElementById("archive-notice")!;
+  notice.querySelector("button")!.onclick = () => {
+    notice.hidden = true;
+  };
+</script>
+
+<style>
+  aside:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    max-width: 48rem;
+    margin: 4rem auto 0;
+    width: 90%;
+    border-radius: 6px;
+    background: var(--midnight-blue);
+    color: var(--light);
+  }
+  p {
+    margin: 0;
+    padding: 0.9rem 0 0.9rem 1rem;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.6;
+  }
+  a {
+    color: #ffb477;
+    white-space: nowrap;
+    text-underline-offset: 3px;
+  }
+  button {
+    background: transparent;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+    min-width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+  }
+  @media (max-width: 768px) {
+    aside:not([hidden]) {
+      margin-top: 1rem;
+    }
+  }
+</style>

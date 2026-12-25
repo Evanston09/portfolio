@@ -1,0 +1,81 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  large?: boolean;
+}
+
+const { href, label, large } = Astro.props;
+---
+
+<a href={href} aria-label={label} title={label} class:list={{ large }}></a>
+
+<style>
+  a {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    width: 48px;
+    min-height: 56px;
+    border-radius: 50%;
+  }
+
+  a::before {
+    content: "";
+    position: absolute;
+    width: 52px;
+    height: 68px;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse,
+      color-mix(in srgb, var(--accent) 55%, transparent),
+      color-mix(in srgb, var(--accent) 24%, transparent) 40%,
+      transparent 70%
+    );
+    opacity: 0.65;
+  }
+
+  a::after {
+    content: "";
+    position: relative;
+    width: 22px;
+    height: 35px;
+    background: var(--accent);
+    mask: url("/portal.svg") center / contain no-repeat;
+  }
+
+  .large {
+    width: 0.46em;
+    height: 0.73em;
+    min-height: 0;
+  }
+
+  .large::before {
+    width: 170%;
+    height: 150%;
+  }
+
+  .large::after {
+    width: 100%;
+    height: 100%;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a::before {
+      animation: portal-glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes portal-glow {
+      from {
+        scale: 0.86;
+      }
+      to {
+        scale: 1.05;
+      }
+    }
+  }
+</style>

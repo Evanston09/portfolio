@@ -1,0 +1,28 @@
+<nav aria-label="Portfolio">
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+  <a class="outbound" href="/resume.pdf">Résumé</a>
+</nav>
+
+<style>
+  nav a {
+    text-decoration: none;
+  }
+  nav a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  nav .outbound {
+    margin-left: auto;
+  }
+  @media (max-width: 650px) {
+    nav {
+      gap: 0.5rem;
+      font-size: var(--text-small);
+      justify-content: space-between;
+    }
+    nav .outbound {
+      margin-left: 0;
+    }
+  }
+</style>
